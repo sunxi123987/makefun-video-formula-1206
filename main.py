@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Best AI Video Formula for Animation -- Lock Character, Sound & Quality.
+"""Best AI Video Formula for Animation -- Lock Character, Sound & Quality (v2).
 
 Writes the formula to /output/entry.txt. Fully deterministic: fixed text,
 no timestamps, no randomness, no network.
@@ -7,12 +7,12 @@ no timestamps, no randomness, no network.
 
 import os
 
-ENTRY = """TEMPLATE: [Pixar-style 3D, 9:16, 1080x1920, 24fps] [CHAR] [ACTION] [SETTING] [LIGHT] [CAMERA slow push-in] [MOTION 0.3-0.5]. Fill from sheet only.
-CHARACTER: Milo, small orange tabby, big green eyes, blue knitted scarf, seed 42, same ref still every scene; reject drift in scarf or eyes.
-SOUND: One voice per character: Milo's warm meow, same clip. Rain -18 dB, lantern chime on lighting; piano 72 BPM; dialogue -12 dB, music -20 dB.
-WORKFLOW: Lock sheet, seed, ref; write scene prompts; generate in Pika/Kling image-to-video, seed 42; mix sound in CapCut; check Milo, voice, light; regenerate failures, same seed.
-SCENES, Milo and the Rain Lantern: 1) Alone in gentle rain, lantern unlit, grey-blue light. 2) Lantern lights warm gold, rain turns to sparkles, piano, chime. 3) Shares light with friends under one umbrella, piano motif, warm meow.
-CONSISTENCY: Same sheet, seed, ref, voice clips, piano motif, light grade every scene; last frame of each scene is the next scene's first ref."""
+ENTRY = """TEMPLATE: "REF milo.png, seed 42: [Milo, small orange tabby, big green eyes, blue knitted scarf] [ACTION], [SETTING], Pixar 3D, 9:16, 1080x1920, 24fps, push-in, motion 0.4, warm light." Paste sheet, never retype Milo.
+CHARACTER: Sheet milo.png: front, side, 3 expressions; seed 42 in every prompt. Check stills vs sheet; regenerate on scarf/eye drift.
+SOUND: Milo=ElevenLabs voice milo_warm_01 (warm meow). Rain -18dB, piano 72bpm C major, 4-note motif, chime on lighting; voice -12dB, music -20dB, duck 6dB.
+WORKFLOW: 1 sheet+seed+ref 2 Midjourney stills 3 Kling image-to-video, seed 42 4 voice+SFX+score in CapCut 5 check vs sheet 6 grade, export H.264.
+SCENES: S1 Milo walks alone in gentle rain, lantern unlit, grey-blue. S2 lantern lights warm gold, rain turns to sparkles, chime, piano rises. S3 Milo shares light with friends under one umbrella, motif resolves, warm meow.
+CARRY: Same sheet, seed, ref, voice, motif, grade every scene; each scene's last frame is the next scene's first frame."""
 
 
 def main():
